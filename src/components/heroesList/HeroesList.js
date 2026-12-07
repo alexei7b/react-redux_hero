@@ -1,31 +1,28 @@
-import { useHttp } from '../../hooks/http.hook';
 import { useCallback, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useGetHeroesQuery } from '../api/apiSlice';
+import { useSelector } from 'react-redux';
 
-
-import { heroDelete } from './heroesSlice';
 import HeroesListItem from "../heroesListItem/HeroesListItem";
 import Spinner from '../spinner/Spinner';
-
+import { useGetHeroesQuery, useDeleteHeroMutation } from '../api/apiSlice';
 
 
 
 
 const HeroesList = () => {
-
-    const {
-        data: heroes = [],
+    const { data: heroes = [],
         isLoading,
         isError
-    } = useGetHeroesQuery();
+    } = useGetHeroesQuery()
+    const [deleteHero] = useDeleteHeroMutation();
+    console.log('heroes --- ', heroes)
 
-    const activeFilter = useSelector(state => state.filters.activeFilter);
+    const activeFilter = useSelector(state => state.filters.activeFilter)
+
 
     const filteredHeroes = useMemo(() => {
-        const filteredHeroes = heroes.slice()
+        const filteredHeroes = heroes.slice();
         if (activeFilter === 'all') {
-            return filteredHeroes
+            return filteredHeroes;
         } else {
             return filteredHeroes.filter(item => item.element === activeFilter)
         }
@@ -33,16 +30,10 @@ const HeroesList = () => {
 
 
 
-
-    const dispatch = useDispatch();
-    const { request } = useHttp();
-
-
     const onItemDelete = useCallback((id) => {
-        request(`http://localhost:3001/heroes/${id}`, 'DELETE')
-            .then(() => dispatch(heroDelete(id)))
-            .catch((err) => console.log(err))
-    }, [request])
+
+        deleteHero(id)
+    }, [])
 
 
 
@@ -55,6 +46,7 @@ const HeroesList = () => {
 
 
     const renderHeroesList = (arr) => {
+
         if (arr.length === 0) {
             return <h5 className="text-center mt-5">Героев пока нет</h5>
         }
@@ -65,10 +57,12 @@ const HeroesList = () => {
     }
 
 
-
-
+    // console.log(filteredHeroesSelector, ' ---- filteredHeroesSelector')
+    // console.log('FILTERED HEROES:', filteredHeroes);
+    // console.log('IS ARRAY:', Array.isArray(filteredHeroes));
 
     const elements = renderHeroesList(filteredHeroes);
+
     return (
         <ul>
             {elements}

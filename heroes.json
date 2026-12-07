@@ -2,77 +2,113 @@
   "heroes": [
     {
       "id": 1,
-      "name": "Первый герой",
-      "description": "Первый герой в рейтинге!",
+      "name": "The First Hero",
+      "description": "The highest-ranked hero!",
       "element": "fire"
     },
     {
       "id": 2,
-      "name": "Неизвестный герой",
-      "description": "Скрывающийся в тени",
+      "name": "The Unknown Hero",
+      "description": "A mysterious hero hiding in the shadows.",
       "element": "wind"
     },
     {
       "id": 3,
-      "name": "Морской герой",
-      "description": "Как аквамен, но не из DC",
+      "name": "The Sea Hero",
+      "description": "Like Aquaman, but not from DC.",
       "element": "water"
     },
     {
-      "id": "64ee40f9-2c97-41b8-816b-56f435201bbf",
-      "name": "hero 2",
-      "description": "asdf af 22  ",
-      "element": "water"
-    },
-    {
-      "id": "224773a7-5641-4739-868c-19a4835a9c9e",
-      "name": "hero 7",
-      "description": "asdf ",
+      "id": 4,
+      "name": "Earth Hero",
+      "description": "A mysterious warrior of the earth.",
       "element": "earth"
     },
     {
-      "id": "67bd84a4-c6f7-4df9-83e0-4a86b711b359",
-      "name": "asdf",
-      "description": "asdfasf",
+      "id": "be20a296-2a25-4e86-969a-20e6bb1fd6b6",
+      "name": "Fire Warrior",
+      "description": "A powerful warrior of flames.",
       "element": "fire"
     },
     {
-      "id": "13a2954e-03ac-41af-af77-707911313bbf",
-      "name": "hero 3",
-      "description": "fire fire",
+      "id": "a536187e-2fd7-4cc4-8e53-cee43a317a0e",
+      "name": "Water Guardian",
+      "description": "Master of the ocean.",
+      "element": "water"
+    },
+    {
+      "id": 7,
+      "name": "Inferno Knight",
+      "description": "A fearless knight whose sword burns with eternal flames.",
       "element": "fire"
     },
     {
-      "id": "a60dbb96-abed-40f4-8d48-0041bc345f46",
-      "name": "hero 4",
-      "description": "earth",
+      "id": 8,
+      "name": "Phoenix Queen",
+      "description": "A legendary warrior reborn from ashes, stronger than ever.",
+      "element": "fire"
+    },
+    {
+      "id": 9,
+      "name": "Stormblade",
+      "description": "A swift swordsman who controls the power of the wind.",
+      "element": "wind"
+    },
+    {
+      "id": 10,
+      "name": "Sky Wanderer",
+      "description": "A mysterious traveler who can disappear into the clouds.",
+      "element": "wind"
+    },
+    {
+      "id": 11,
+      "name": "Abyssal Mage",
+      "description": "An ancient sorcerer who commands the deepest oceans.",
+      "element": "water"
+    },
+    {
+      "id": 12,
+      "name": "Tidebreaker",
+      "description": "A powerful guardian who summons massive ocean waves.",
+      "element": "water"
+    },
+    {
+      "id": 13,
+      "name": "Stone Titan",
+      "description": "An ancient giant with skin as hard as mountain stone.",
+      "element": "earth"
+    },
+    {
+      "id": 14,
+      "name": "Nature's Guardian",
+      "description": "A protector of ancient forests who commands roots and plants.",
       "element": "earth"
     }
   ],
   "filters": [
     {
       "name": "all",
-      "label": "Все",
+      "label": "All",
       "className": "btn-outline-dark"
     },
     {
       "name": "fire",
-      "label": "Огонь",
+      "label": "Fire",
       "className": "btn-danger"
     },
     {
       "name": "water",
-      "label": "Вода",
+      "label": "Water",
       "className": "btn-primary"
     },
     {
       "name": "wind",
-      "label": "Ветер",
+      "label": "Wind",
       "className": "btn-success"
     },
     {
       "name": "earth",
-      "label": "Земля",
+      "label": "Earth",
       "className": "btn-secondary"
     }
   ]

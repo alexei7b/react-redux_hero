@@ -1,0 +1,7 @@
+.hero-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  flex: 0 0 140px;
+  display: block;
+}

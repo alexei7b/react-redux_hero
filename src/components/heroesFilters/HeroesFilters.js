@@ -1,16 +1,24 @@
 import { useEffect } from "react";
 import { useHttp } from "../../hooks/http.hook";
 import { useDispatch, useSelector } from "react-redux";
-// import { fetchFilters } from "../../actions";
-import { fetchFilters } from "./filterSlice";
-import { activeFilterChanged } from "./filterSlice";
+import { fetchFilters, activeFilterChanged, selectAll } from "../heroesFilters/filterSlice";
+import store from '../../store';
+import Spinner from "../spinner/Spinner";
+
+// import { activeFilterChanged } from "./filterSlice";
+
 
 
 const HeroesFilters = () => {
-    const { filters } = useSelector(state => state.filters);
-    const activeFilter = useSelector(state => state.activeFilter);
+    const { activeFilter } = useSelector(state => state.filters);
+    const filters = selectAll(store.getState());
+    // const filters = useSelector(selectAll);
 
-    // console.log(filters)
+    const state = useSelector(state => state);
+    // console.log('FULL REDUX STATE:', state);
+
+
+    // console.log(filters, '--- filters')
     const dispatch = useDispatch();
     const { request } = useHttp();
 
@@ -26,7 +34,7 @@ const HeroesFilters = () => {
     return (
         <div className="card shadow-lg mt-4">
             <div className="card-body">
-                <p className="card-text">Отфильтруйте героев по элементам</p>
+                <p className="card-text">Filter heroes by element</p>
                 <div className="btn-group">
                     {
                         filters.map(filter => {

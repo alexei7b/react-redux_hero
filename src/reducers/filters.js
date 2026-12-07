@@ -17,23 +17,19 @@ const filters = createReducer(
     initialState,
     builder => {
         builder
-            .addCase(filtersFetching, (state) => {
+            .addCase(filtersFetching, state => {
                 state.filtersLoadingStatus = 'loading'
             })
             .addCase(filtersFetched, (state, action) => {
                 state.filtersLoadingStatus = 'idle';
                 state.filters = action.payload
             })
-            .addCase(filtersFetchingError, (state) => {
-                state.filtersLoadingStatus = 'error'
-            })
+            .addCase(filtersFetchingError, state => { state.filtersLoadingStatus = 'error' })
             .addCase(activeFilterChanged, (state, action) => {
                 state.activeFilter = action.payload
             })
-            .addDefaultCase(() => { })
     }
 )
-
 
 
 export default filters;

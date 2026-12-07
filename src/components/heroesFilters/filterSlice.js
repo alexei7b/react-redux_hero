@@ -1,28 +1,30 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, createEntityAdapter } from "@reduxjs/toolkit";
 import { useHttp } from "../../hooks/http.hook";
 
-
-
-const initialState = {
-    filters: [],
+const filterAdapter = createEntityAdapter({
+    selectId: (filter) => filter.name
+});
+const initialState = filterAdapter.getInitialState({
     filtersLoadingStatus: 'idle',
     activeFilter: 'all'
-}
+})
+
+console.log(initialState, ' --- initialState Filter');
 
 export const fetchFilters = createAsyncThunk(
-    'filters/fetchFilters',
-
+    'filter/fetchFilter',
     () => {
         const { request } = useHttp();
-        return request('http://localhost:3001/filters');
+        return request('http://localhost:3001/filters')
 
     })
+
+
 
 const filtersSlice = createSlice({
     name: 'filters',
     initialState,
     reducers: {
-
         activeFilterChanged: (state, action) => {
             state.activeFilter = action.payload
         }
@@ -32,18 +34,19 @@ const filtersSlice = createSlice({
             .addCase(fetchFilters.pending, state => { state.filtersLoadingStatus = 'loading' })
             .addCase(fetchFilters.fulfilled, (state, action) => {
                 state.filtersLoadingStatus = 'idle';
-                state.filters = action.payload
+                filterAdapter.setAll(state, action.payload)
             })
             .addCase(fetchFilters.rejected, state => { state.filtersLoadingStatus = 'error' })
     }
-
 })
 
-console.log(filtersSlice);
+// console.log(filtersSlice);
 
-const { actions, reducer } = filtersSlice
-
+const { actions, reducer } = filtersSlice;
 export default reducer;
+
+export const { selectAll } = filterAdapter.getSelectors(state => state.filters);
+
 export const {
     filtersFetching,
     filtersFetched,

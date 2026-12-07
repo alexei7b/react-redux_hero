@@ -1,5 +1,9 @@
+import heroImages from '../../constants/heroImages';
+import './heroListItem.scss'
 const HeroesListItem = ({ name, description, element, onDelete }) => {
 	let elementClassName;
+	const url = heroImages[element]
+	console.log(url)
 
 	switch (element) {
 		case "fire":
@@ -23,9 +27,9 @@ const HeroesListItem = ({ name, description, element, onDelete }) => {
 			className={`card flex-row mb-4 shadow-lg text-white ${elementClassName}`}
 		>
 			<img
-				src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Unknown_person.jpg/1200px-Unknown_person.jpg"
-				className="img-fluid w-25 d-inline"
-				alt="unknown hero"
+				src={url}
+				className=" d-inline hero-image"
+				alt={name}
 				style={{ objectFit: "cover" }}
 			/>
 			<div className="card-body">

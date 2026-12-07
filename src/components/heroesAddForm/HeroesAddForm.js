@@ -1,23 +1,34 @@
 import { useState } from "react";
 import { v4 as uuidv4 } from 'uuid';
-import { useHttp } from "../../hooks/http.hook";
-import { useDispatch, useSelector } from "react-redux";
-import { heroCreate } from "../heroesList/heroesSlice";
+import { useSelector } from "react-redux";
+// import { heroCreated } from "../../actions";
+
+import store from '../../store';
+import { selectAll } from "../heroesFilters/filterSlice";
 import { useCreateHeroMutation } from "../api/apiSlice";
+
+
+
+
 
 
 const HeroesAddForm = () => {
     const [heroName, setHeroName] = useState('');
     const [heroDescription, setHeroDescription] = useState('');
     const [heroElement, setHeroElement] = useState('fire');
-    const { filters, filtersLoadingStatus } = useSelector(state => state.filters)
-
-    console.log(filters, ' -- filters')
-    console.log(filtersLoadingStatus, '--- filterLoadingStatus')
-
-
+    // const filters = useSelector(selectAll);
 
     const [createHero, { isLoading }] = useCreateHeroMutation();
+
+
+    const filters = selectAll(store.getState());
+    const filtersLoadingStatus = useSelector(state => state.filters.filtersLoadingStatus)
+
+    // console.log(filters, ' -- filters')
+    // console.log(filtersLoadingStatus, '--- filterLoadingStatus')
+
+
+
 
 
     const onSubmitHandler = (e) => {
@@ -55,14 +66,12 @@ const HeroesAddForm = () => {
             )
         }
 
-        // console.log(filters)
-        // console.log(filters.filter(filter => filter.name !== 'all'))
         if (filters && filters.length > 0) {
 
             return filters
                 .filter(filter => filter.name !== "all")
                 .map(filter => {
-                    // console.log(filter)
+
                     return (
                         <option key={filter.name} value={filter.name}>
                             {filter.label}
@@ -71,11 +80,10 @@ const HeroesAddForm = () => {
                 })
         }
     }
-
     return (
         <form className="border p-4 shadow-lg rounded" onSubmit={onSubmitHandler}>
             <div className="mb-3">
-                <label htmlFor="name" className="form-label fs-4">Имя нового героя</label>
+                <label htmlFor="name" className="form-label fs-4">New Hero's Name</label>
                 <input
                     required
                     type="text"
@@ -84,24 +92,24 @@ const HeroesAddForm = () => {
                     id="name"
                     value={heroName}
                     onChange={(e) => setHeroName(e.target.value)}
-                    placeholder="Как меня зовут?" />
+                    placeholder="My name is?" />
             </div>
 
             <div className="mb-3">
-                <label htmlFor="text" className="form-label fs-4">Описание</label>
+                <label htmlFor="text" className="form-label fs-4">Description</label>
                 <textarea
                     required
                     name="text"
                     className="form-control"
                     id="text"
-                    placeholder="Что я умею?"
+                    placeholder="My strong skills?"
                     value={heroDescription}
                     onChange={(e) => setHeroDescription(e.target.value)}
                     style={{ "height": '130px' }} />
             </div>
 
             <div className="mb-3">
-                <label htmlFor="element" className="form-label">Выбрать элемент героя</label>
+                <label htmlFor="element" className="form-label">Choose hero's element</label>
                 <select
                     required
                     className="form-select"
@@ -112,19 +120,7 @@ const HeroesAddForm = () => {
                 >
                     {
                         renderFilters(filters, filtersLoadingStatus)
-                        // filters
-                        //     .filter(filter => filter.name !== "all")
-                        //     .map(filter => {
-                        //         return (
-                        //             <option key={filter.name} value={filter.name}>{filter.label}</option>
-                        //         )
-                        //     })
                     }
-                    {/* <option >Я владею элементом...</option>
-                    <option value="fire">Огонь</option>
-                    <option value="water">Вода</option>
-                    <option value="wind">Ветер</option>
-                    <option value="earth">Земля</option> */}
                 </select>
             </div>
 
