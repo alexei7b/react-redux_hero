@@ -1,6 +1,4 @@
-// import heroes from '../reducers/heroes';
-// import heroes from '../components/heroesList/heroesSlice'
-// import filters from '../reducers/filters';
+
 import filters from '../components/heroesFilters/filterSlice'
 import { configureStore } from '@reduxjs/toolkit';
 import { apiSlice } from '../components/api/apiSlice';
@@ -20,7 +18,7 @@ const store = configureStore({
         [apiSlice.reducerPath]: apiSlice.reducer,
     },
 
-    middleware: getDefaultMiddleware => getDefaultMiddleware().concat(stringMiddleware, apiSlice.middleware),
+    middleware: getDefaultMiddleware => getDefaultMiddleware().concat(apiSlice.middleware),
     devTools: process.env.NODE_ENV !== 'production'
 })
 

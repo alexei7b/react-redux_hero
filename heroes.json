@@ -83,6 +83,12 @@
       "name": "Nature's Guardian",
       "description": "A protector of ancient forests who commands roots and plants.",
       "element": "earth"
+    },
+    {
+      "id": "08d638a6-cbe1-490c-b20b-0683d55d85ac",
+      "name": "test 1",
+      "description": "adsf adf df",
+      "element": "water"
     }
   ],
   "filters": [

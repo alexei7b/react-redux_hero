@@ -15,7 +15,7 @@ export const fetchFilters = createAsyncThunk(
     'filter/fetchFilter',
     () => {
         const { request } = useHttp();
-        return request('http://localhost:3001/filters')
+        return request('https://json-server-61r6.onrender.com/filters')
 
     })
 
