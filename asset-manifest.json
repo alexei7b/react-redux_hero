@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/react-redux_hero/static/css/main.10183f86.css",
+    "main.js": "/react-redux_hero/static/js/main.f7c753c0.js",
+    "static/media/hero_bg.jpg": "/react-redux_hero/static/media/hero_bg.0540b794b0424b67d780.jpg",
+    "index.html": "/react-redux_hero/index.html",
+    "main.10183f86.css.map": "/react-redux_hero/static/css/main.10183f86.css.map",
+    "main.f7c753c0.js.map": "/react-redux_hero/static/js/main.f7c753c0.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.10183f86.css",
+    "static/js/main.f7c753c0.js"
+  ]
+}
